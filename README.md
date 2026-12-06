@@ -1,71 +1,62 @@
-# drone
+# pyDrone 工程仓库
 
-![banner](assets/banner_zh.png)
+![pyDrone](assets/banner_zh.png)
 
-## 项目简介
+pyDrone 是基于 ESP32-S3 的开源四轴飞行器。本仓库已从资料型仓库迁移为工程型仓库，采用 ESP-IDF C 固件与 mdBook 中文文档。
 
-本项目是基于`01studio-lab`的无人机项目[pyDrone](https://github.com/01studio-lab/pyDrone)  
-其将其使用c/rust两种语言分别实现。ver.1将是c版本,ver.2将是rust版本。其中ver.1将完全适配`pyDrone`项目,而ver.2将在其基础上考虑重构(软硬件部分均可能)以增加可玩性
+## 当前阶段
 
-#构建四轴对象
-d = DRONE(flightmode = 0) #无头模式
+第一阶段已完成：
 
-#使用方法
+- ESP-IDF C 工程骨架；
+- 飞控核心、传感器、HAL、通信传输组件；
+- 8 字节控制包与 18 字节状态包协议；
+- 主机单元测试；
+- `docs/` 下的 mdBook 中文文档；
+- 旧 Python 示例移除，旧固件归档。
 
-#起飞
-d.takeoff()
+本次仅做静态迁移与验证，**不进行真机烧录、上电、飞行或硬件验收**。
 
-#降落
-d.landing()
+第二阶段将基于 Tauri v2 实现跨平台遥控器应用，支持 Windows、Ubuntu、Android，产物放入 `build/app/<os>`。
 
-#四轴飞行器姿态控制
-d.control(rol = 0, pit = 0, yaw = 0, thr = 0)
+## 快速开始
 
-...
+```bash
+# 主机单元测试（不需要 ESP-IDF 与真机）
+./scripts/run-host-tests.sh
+
+# ESP-IDF 静态编译
+./scripts/build-firmware.sh build
+
+# 构建中文文档
+./scripts/build-docs.sh
 ```
-## 硬件资源
-
-pyDrone v1.1 [点击购买>>](https://item.taobao.com/item.htm?id=678913113280)
-
-![img](hardware/overview/v1.1/front.png)
-
-![img](hardware/overview/v1.1/back.png)
-
-● 主控：ESP32-S3-WROOM-1 （N16R8; Flash:16MBytes,RAM:8MBytes）支持WiFi/BLE  
-● 4 x LED（充电指示灯【橙色】，电源指示灯【红色】，校准指示灯【蓝色】，联网指示灯【绿色】）  
-● 4 x 716空心杯电机  
-● 2 x 按键（1个复位键+1个功能键）  
-● 1 x IMU（QMI8658A）  
-● 1 x 气压计（SPA06-003）  
-● 1 x 电子罗盘（QMC5883P）  
-● 1 x TYPE-C（下载/REPL调试/供电）  
-● 1 x 模块扩展接口（2x8Pin 2.0mm间距排母）  
-● 1 x 航模锂电池400mAh/3.7V（板载充电电路）  
-● 1 x 电池盖板  
-● 1 x 保护圈 
 
 ## 目录结构
 
+```text
+components/   飞控核心、传感器、HAL、传输组件
+main/         ESP-IDF 入口与任务编排
+tests/        主机侧 C 单元测试
+docs/         mdBook 中文文档源
+app/          阶段二遥控器入口与旧 APK 对照
+firmware/     旧固件归档
+build/        固件、文档、应用产物目录
+scripts/      构建、测试、文档脚本
+.github/      CI 工作流
 ```
-drone/
-├── examples/          # 示例代码
-├── hardware/          # 硬件设计资料（原理图、封装、3D 模型）
-├── firmware/          # 固件
-├── app/               # 将基于web实现
-├── CHANGELOG.md       # 更新日志
-├── LICENSE
-├── README.md          # 自述说明
-```
 
-## 开发资源
+## 文档
 
-- [Wiki（教程文档）](https://wiki.01studio.cc/docs/pydrone)
+完整文档见 `docs/`，本地构建后输出至 `docs/book/`。
 
-## 更新日志
+推荐入口：
 
-请参阅 [CHANGELOG.md](CHANGELOG.md)。
+- [项目概览](docs/src/README.md)
+- [快速开始](docs/src/quickstart.md)
+- [人工接手指南](docs/src/development/handoff.md)
+- [评审清单](docs/src/development/review-checklist.md)
 
-## 注意
+## 安全提示
 
-- 固定的pyDrone版本:[pyDrone](https://github.com/fansforks/pyDrone) 本项目将基于该版本修改
-- 项目中代码基于人工编写,主要用于学习
+当前固件未完成真机验证，不得直接用于实际飞行。所有硬件参数均需在真机阶段按原理图与实测数据确认。

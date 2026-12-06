@@ -1,0 +1,20 @@
+/* mdBook 主题微调：突出代码块、表格与提示框。 */
+.content code {
+    background: rgba(14, 165, 233, 0.12);
+    border-radius: 4px;
+    padding: 0.1em 0.3em;
+}
+
+.content pre {
+    border-left: 3px solid #0ea5e9;
+}
+
+.content table {
+    display: table;
+    width: 100%;
+}
+
+.content blockquote {
+    border-left: 4px solid #2563eb;
+    background: rgba(37, 99, 235, 0.08);
+}

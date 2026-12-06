@@ -8,7 +8,20 @@ __pycache__/
 
 # Distribution / packaging
 .Python
-build/
+build/*
+!build/firmware/
+!build/app/
+!build/app/windows/
+!build/app/linux/
+!build/app/android/
+build/firmware/*
+!build/firmware/README.md
+build/app/windows/*
+!build/app/windows/.gitkeep
+build/app/linux/*
+!build/app/linux/.gitkeep
+build/app/android/*
+!build/app/android/.gitkeep
 develop-eggs/
 dist/
 downloads/
@@ -127,3 +140,16 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# ESP-IDF 生成文件（保留 sdkconfig.defaults 与 dependencies.lock）
+sdkconfig
+sdkconfig.old
+managed_components/
+esp-idf/
+
+# mdBook 输出
+docs/book/
+
+# 主机测试与发布产物
+build/host-tests/
+build/release/

@@ -1,0 +1,111 @@
+menu "pyDrone 固件配置"
+
+    config DRONE_FLIGHT_MODE
+        int "飞行模式（0=无头，1=有头）"
+        default 0
+        range 0 1
+        help
+            无头模式以环境为参照；有头模式以机身为参照。
+            阶段一仅保证两种模式的配置入口，不通过真机验证方向差异。
+
+    config DRONE_CONTROL_HZ
+        int "控制环频率（Hz）"
+        default 1000
+        range 100 2000
+        help
+            控制环目标频率。阶段一按静态设计目标设置。
+
+    config DRONE_TELEMETRY_PERIOD_MS
+        int "遥测发送周期（ms）"
+        default 50
+        range 20 1000
+        help
+            与旧示例 50ms 发送节奏保持一致。
+
+    config DRONE_WIFI_AP_SSID
+        string "WiFi AP 名称"
+        default "pyDrone"
+        help
+            与旧示例保持兼容。
+
+    config DRONE_WIFI_UDP_PORT
+        int "UDP 监听端口"
+        default 2390
+        range 1 65535
+        help
+            与旧示例保持兼容。
+
+    config DRONE_BLE_DEVICE_NAME
+        string "BLE 广播名称"
+        default "pyDrone"
+        help
+            手柄端按该名称过滤设备。
+
+    config DRONE_I2C_SDA_GPIO
+        int "I2C SDA GPIO"
+        default 8
+        help
+            示例默认值。原理图文本中出现 I2C_SDA/GPIO16 标注，但与电机标注存在疑点，
+            必须在真机阶段复核后修改。
+
+    config DRONE_I2C_SCL_GPIO
+        int "I2C SCL GPIO"
+        default 9
+        help
+            示例默认值。原理图文本中出现 I2C_SCL/GPIO40 标注，但与电机标注存在疑点，
+            必须在真机阶段复核后修改。
+
+    config DRONE_I2C_FREQ_HZ
+        int "I2C 时钟频率（Hz）"
+        default 100000
+        range 10000 400000
+        help
+            传感器共用 I2C 总线频率。
+
+    config DRONE_MOTOR_FL_GPIO
+        int "左前电机 PWM GPIO"
+        default 4
+    config DRONE_MOTOR_FR_GPIO
+        int "右前电机 PWM GPIO"
+        default 5
+    config DRONE_MOTOR_RL_GPIO
+        int "左后电机 PWM GPIO"
+        default 40
+        help
+            原理图文本中出现 GPIO40 电机标注，需真机阶段确认。
+    config DRONE_MOTOR_RR_GPIO
+        int "右后电机 PWM GPIO"
+        default 41
+        help
+            原理图文本中出现 GPIO41 电机标注，需真机阶段确认。
+
+    config DRONE_LED_CHARGE_GPIO
+        int "充电指示灯 GPIO"
+        default 10
+    config DRONE_LED_POWER_GPIO
+        int "电源指示灯 GPIO"
+        default 11
+    config DRONE_LED_CALIB_GPIO
+        int "校准指示灯 GPIO"
+        default 12
+    config DRONE_LED_NETWORK_GPIO
+        int "联网指示灯 GPIO"
+        default 13
+    config DRONE_BUTTON_GPIO
+        int "功能按键 GPIO"
+        default 14
+
+    config DRONE_BATTERY_ADC_GPIO
+        int "电池检测 ADC GPIO"
+        default 1
+        help
+            电池分压网络参数需真机阶段校准。
+
+    config DRONE_BASE_THROTTLE
+        int "悬停基础油门（0-1000）"
+        default 350
+        range 0 1000
+        help
+            仅作为控制环起点，真机阶段需重新标定。
+
+endmenu

@@ -1,0 +1,27 @@
+# ESP-IDF 固件静态编译工作流。
+# 阶段一不接入真机测试，只验证项目可编译。
+name: Build Firmware
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/esp-idf-action@v1
+        with:
+          idf-version: v5.1.2
+      - name: 编译固件
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py set-target esp32s3
+          idf.py build
+      - name: 上传固件产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: pydrone-firmware
+          path: build/*.bin

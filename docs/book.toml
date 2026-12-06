@@ -1,0 +1,14 @@
+[book]
+title = "pyDrone 工程文档"
+authors = ["01Studio", "drone 贡献者"]
+description = "ESP32-S3 四轴飞行器固件、协议与工程接手文档"
+language = "zh-CN"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "navy"
+additional-css = ["theme/custom.css"]
+git-repository-url = "https://github.com/01studio-lab/pyDrone"

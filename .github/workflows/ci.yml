@@ -1,0 +1,26 @@
+# 阶段一 CI：格式检查、主机测试与文档构建。
+# 明确不执行真机烧录、上电或飞行验证。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 运行主机单元测试
+        run: ./scripts/run-host-tests.sh
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: latest
+      - name: 构建中文文档
+        run: ./scripts/build-docs.sh

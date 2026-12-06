@@ -11,6 +11,6 @@ CTestTestfile.cmake
 _deps
 
 
-# Build directories
+# mdBook 输出目录
 ######################
-_build/
+book/

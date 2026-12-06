@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "manifest_hash": "phase1-static-baseline",
+  "targets": {
+    "esp32s3": {
+      "components": {}
+    }
+  }
+}

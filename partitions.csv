@@ -1,0 +1,9 @@
+# 16MB Flash 分区布局。
+# 说明：预留 app、nvs、phy 与 OTA 分区，阶段一仅使用 factory 分区。
+# Name,   Type, Type Subtype, Offset,    Size,     Flags
+nvs,      data, nvs,          0x9000,    0x6000,
+phy,      data, phy,          0xf000,    0x1000,
+factory,  app,  factory,      0x10000,   0x500000,
+ota_0,    app,  ota_0,        0x510000,  0x500000,
+ota_1,    app,  ota_1,        0xa10000,  0x500000,
+spiffs,   data, spiffs,       0xf10000,  0x60000,

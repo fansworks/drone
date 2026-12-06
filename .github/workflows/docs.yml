@@ -1,0 +1,23 @@
+# mdBook 文档构建与产物上传工作流。
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: latest
+      - name: 构建文档
+        run: ./scripts/build-docs.sh
+      - name: 上传文档产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: pydrone-mdbook
+          path: docs/book
