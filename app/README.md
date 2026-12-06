@@ -1,18 +1,47 @@
-# 遥控器应用目录
+# pyDrone Controller
 
-阶段一不创建 Tauri / Vue 源码，仅保留本目录用于说明后续入口。
+基于 Tauri v2 的跨平台遥控器应用，前端使用 Vite 5 + Vue 3 + TypeScript + Element Plus + Tailwind CSS。
 
-当前状态：
+## 开发命令
 
-- `pyController_V1.1.0.apk` 是旧 MicroPython 遥控器成品，保留用于功能对照。
-- `overview.png` 是旧应用界面截图，图片将在阶段二文档迁移时复用或替换。
-- 阶段二计划在本目录创建 Tauri v2 工程，前端基于 `create-vue` 生成的 Vite + Vue 3 + TypeScript 项目。
+```bash
+npm install
+npm run dev
+npm run build
+npm run test:unit
+cd src-tauri && cargo test
+```
 
-阶段二技术栈：
+运行 Tauri 桌面应用（需要系统 WebView 依赖）：
 
-- Tauri v2
-- Vite + Vue 3 + TypeScript
-- Element Plus 为主组件库
-- Tailwind CSS 为辅助样式层
+```bash
+npm run tauri:dev
+```
 
-产物目录约定见 `build/app/README.md`。
+## 目录结构
+
+```text
+src/             Vue 页面、组件、状态仓库与组合式函数
+src-tauri/       Rust 命令、协议镜像、UDP/BLE/Mock 传输与打包配置
+scripts/         三端构建脚本与本地 UDP 模拟飞控
+public/          静态资源
+dist/            前端构建产物，不提交
+```
+
+## 本地无真机验证
+
+```bash
+npm run mock
+```
+
+该命令启动本地 UDP 模拟飞控，监听 `127.0.0.1:2390`，返回测试状态包。应用中点击“启动模拟设备”后连接 `127.0.0.1:2390` 即可验证完整链路。
+
+## 平台产物
+
+```bash
+./scripts/build-windows.ps1
+./scripts/build-linux.sh
+./scripts/build-android.sh
+```
+
+产物输出到 `build/app/<os>`，不提交到 Git。

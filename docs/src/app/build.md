@@ -1,29 +1,78 @@
-# 应用构建约定（阶段二占位）
+# 应用构建说明
 
-阶段二实现 Tauri 应用后，可安装程序按目标系统放入：
-
-```text
-build/app/windows/   # exe、msi
-build/app/linux/     # deb、AppImage
-build/app/android/   # apk
-```
-
-## 建议构建命令（阶段二实现）
+## 前端构建
 
 ```bash
-# Windows
-powershell -File app/scripts/build-windows.ps1
+cd app
+npm install
+npm run build
+```
 
-# Ubuntu
+产物位于 `app/dist/`，由 Tauri 打包时使用。
+
+## Rust 测试
+
+```bash
+cd app/src-tauri
+cargo test
+```
+
+协议模块使用 `desktop` feature 隔离，默认 `cargo test` 不需要安装 GTK/WebKit 桌面依赖。
+
+## Windows
+
+在 Windows 环境执行：
+
+```powershell
+./app/scripts/build-windows.ps1
+```
+
+产物复制到：
+
+```text
+build/app/windows/
+```
+
+## Ubuntu
+
+需要安装 Tauri Linux 依赖：
+
+```bash
+sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+```
+
+然后执行：
+
+```bash
 ./app/scripts/build-linux.sh
+```
 
-# Android
+产物复制到：
+
+```text
+build/app/linux/
+```
+
+## Android
+
+需要 Android SDK、Java 17 与 Android NDK。设置 `ANDROID_HOME` 后执行：
+
+```bash
 ./app/scripts/build-android.sh
 ```
 
-## 当前状态
+产物复制到：
 
-- 阶段一不创建 `app/src-tauri/` 与 `app/src/`；
-- 阶段一不生成任何安装包；
-- `build/app/<os>/.gitkeep` 仅用于保留目录结构；
-- 旧 APK `app/pyController_V1.1.0.apk` 保留用于功能对照。
+```text
+build/app/android/
+```
+
+## CI
+
+仓库提供三个工作流：
+
+- `.github/workflows/build-app-windows.yml`
+- `.github/workflows/build-app-linux.yml`
+- `.github/workflows/build-app-android.yml`
+
+CI 只上传构建产物，不提交到 Git。

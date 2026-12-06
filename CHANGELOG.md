@@ -2,6 +2,19 @@
 
 ## [2026-12-06]
 
+### 第二阶段：Tauri 遥控器应用
+
+- 使用 `create-vue` 生成 Vue 3 + TypeScript 标准工程；
+- 固定 Vite 5、TypeScript 5、Tailwind CSS 3.4.17；
+- 新增 Element Plus、Tailwind CSS、lucide-vue-next、vue-echarts；
+- 新增 Tauri v2 工程、Rust 命令、协议镜像、UDP 与 Mock 传输；
+- 新增连接页、仪表盘、控制页、设置页与日志页；
+- 新增 50ms 控制循环、虚拟摇杆、动作确认与急停按钮；
+- 新增 Windows、Ubuntu、Android 构建脚本与 CI 工作流；
+- 新增应用使用、构建、开发与协议对接中文文档；
+- 将旧 APK 移入 `app/legacy/` 作为功能对照；
+- 明确本阶段不做真机验证，不连接真实无人机。
+
 ### 第一阶段：代码与文档迁移
 
 - 新增 ESP-IDF C 工程骨架与 Kconfig 配置；

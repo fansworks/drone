@@ -1,0 +1,55 @@
+{
+  "name": "pydrone-controller",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "build-only": "vite build",
+    "preview": "vite preview",
+    "type-check": "vue-tsc --noEmit -p tsconfig.app.json",
+    "test:unit": "vitest run",
+    "mock": "node scripts/mock-udp-device.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev --features desktop",
+    "tauri:build": "tauri build --features desktop"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.1.1",
+    "echarts": "^5.5.1",
+    "element-plus": "^2.8.8",
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^2.2.6",
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7",
+    "vue": "^3.5.13",
+    "vue-echarts": "^7.0.3",
+    "vue-router": "^4.4.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.1.0",
+    "@tsconfig/node22": "^22.0.2",
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/test-utils": "^2.4.6",
+    "@vue/tsconfig": "^0.7.0",
+    "autoprefixer": "^10.4.20",
+    "jsdom": "^25.0.1",
+    "npm-run-all2": "^7.0.2",
+    "postcss": "^8.5.1",
+    "tailwindcss": "3.4.17",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8",
+    "vue-tsc": "^2.1.10"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.21.5": true,
+    "vue-demi@0.14.10": true,
+    "vue-demi@0.13.11": true
+  }
+}

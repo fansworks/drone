@@ -1,0 +1,27 @@
+name: Build App Linux
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - name: 安装 Tauri Linux 依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: 构建 Ubuntu 安装包
+        run: chmod +x app/scripts/build-linux.sh && ./app/scripts/build-linux.sh
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: pydrone-controller-linux
+          path: build/app/linux

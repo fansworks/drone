@@ -153,3 +153,11 @@ docs/book/
 # 主机测试与发布产物
 build/host-tests/
 build/release/
+
+# Tauri 与前端生成文件
+app/node_modules/
+app/dist/
+app/src-tauri/target/
+app/src-tauri/gen/
+app/.vite/
+app/node_modules/.tmp/

@@ -1,0 +1,28 @@
+name: Build App Android
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: 构建 Android APK
+        run: chmod +x app/scripts/build-android.sh && ./app/scripts/build-android.sh
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: pydrone-controller-android
+          path: build/app/android
